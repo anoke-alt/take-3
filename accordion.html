@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ: Aristotelian Appeals &amp; the Rhetorical Situation</title>
+<style>
+  /* ============ Design tokens (matches the branching-scenario deck) ============ */
+  :root{
+    --paper:      #F6F3EC;
+    --paper-dim:  #EDE8DC;
+    --ink:        #1E2A38;
+    --ink-soft:   #45505E;
+    --rule:       #B9AF98;
+    --navy:       #24425F;
+    --navy-dark:  #17293B;
+    --rust:       #7A3B12;
+    --rust-dark:  #5C2C0C;
+    --moss:       #3F6650;
+    --moss-dark:  #2C4A38;
+    --focus-ring: #7A3B12;
+    --radius:     10px;
+    --serif:      Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --sans:       -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --max-w:      780px;
+  }
+
+  * { box-sizing: border-box; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  body{
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    font-size: clamp(15px, 1.6vw, 17px);
+  }
+
+  /* ============ Skip link ============ */
+  .skip-link{
+    position: absolute;
+    left: 8px;
+    top: -48px;
+    background: var(--navy-dark);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 0 0 6px 6px;
+    z-index: 100;
+    text-decoration: none;
+    font-weight: 600;
+    transition: top .15s ease;
+  }
+  .skip-link:focus{ top: 0; }
+
+  .visually-hidden{
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ============ Focus visibility ============ */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  a:focus, button:focus {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  /* ============ Masthead ============ */
+  header.masthead{
+    border-bottom: 3px double var(--ink);
+    background: var(--paper);
+    padding: 1.25rem 1rem 1rem;
+  }
+  .masthead-inner{ max-width: var(--max-w); margin: 0 auto; }
+  .eyebrow{
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--rust-dark);
+    margin: 0 0 .35rem;
+  }
+  h1.page-title{
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    margin: 0 0 .2rem;
+  }
+  .page-subtitle{
+    margin: 0;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: .95rem;
+  }
+
+  /* ============ Main ============ */
+  main{
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 1.75rem 1.1rem 3.5rem;
+  }
+
+  .intro{
+    color: var(--ink-soft);
+    margin: 0 0 1.4rem;
+  }
+
+  /* ============ Global controls ============ */
+  .global-controls{
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin: 0 0 1.6rem;
+  }
+  button.btn{
+    font-family: var(--sans);
+    font-size: .88rem;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: .5rem 1.1rem;
+    cursor: pointer;
+    border: 2px solid var(--navy);
+    background: transparent;
+    color: var(--navy-dark);
+  }
+  button.btn:hover{ background: var(--paper-dim); }
+
+  /* ============ Category sections ============ */
+  .faq-category{ margin-bottom: 2.2rem; }
+  .faq-category > h2{
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    margin: 0 0 .3rem;
+    padding-bottom: .4rem;
+    border-bottom: 2px solid var(--rule);
+  }
+  .category-note{
+    color: var(--ink-soft);
+    font-size: .9rem;
+    margin: 0 0 1rem;
+  }
+
+  /* ============ Accordion ============ */
+  .accordion-item{
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    margin-bottom: .7rem;
+    background: #fff;
+    overflow: hidden;
+  }
+  .accordion-item h3{ margin: 0; }
+
+  button.accordion-trigger{
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: none;
+    padding: .95rem 1.1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    justify-content: space-between;
+  }
+  button.accordion-trigger:hover{ background: var(--paper-dim); }
+  button.accordion-trigger[aria-expanded="true"]{
+    background: var(--paper-dim);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .trigger-text{ flex: 1 1 auto; }
+
+  .trigger-icon{
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    border: 2px solid var(--navy);
+    color: var(--navy-dark);
+    font-weight: 700;
+    font-size: .9rem;
+    font-family: var(--sans);
+  }
+  button.accordion-trigger[aria-expanded="true"] .trigger-icon{
+    background: var(--moss);
+    border-color: var(--moss-dark);
+    color: #fff;
+  }
+  /* icon glyph swaps by state so meaning isn't color-only */
+  .trigger-icon::before{ content: "+"; }
+  button.accordion-trigger[aria-expanded="true"] .trigger-icon::before{ content: "\2212"; } /* minus sign */
+
+  .accordion-panel{
+    padding: 0 1.1rem 1.05rem;
+    color: var(--ink-soft);
+  }
+  .accordion-panel[hidden]{ display: none; }
+  .accordion-panel p{ margin: .6rem 0 0; }
+  .accordion-panel p:first-child{ margin-top: .6rem; }
+  .accordion-panel strong{ color: var(--ink); }
+
+  footer.page-footer{
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 1.1rem 2.5rem;
+    color: var(--ink-soft);
+    font-size: .8rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.2rem;
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to FAQ content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="eyebrow">Rhetoric Course · Reference FAQ</p>
+    <h1 class="page-title">Aristotelian Appeals &amp; the Rhetorical Situation</h1>
+    <p class="page-subtitle">Answers to the questions students ask most</p>
+  </div>
+</header>
+
+<main id="main-content">
+  <p class="intro">Use this as a quick reference while you're drafting or revising. Select any question to expand its answer. You can leave multiple answers open at once, or use the buttons below to expand or collapse everything.</p>
+
+  <div class="global-controls" role="group" aria-label="Accordion display controls">
+    <button type="button" class="btn" id="expand-all">Expand all</button>
+    <button type="button" class="btn" id="collapse-all">Collapse all</button>
+  </div>
+
+  <!-- ===================== CATEGORY: RHETORICAL SITUATION ===================== -->
+  <section class="faq-category" aria-labelledby="cat-situation-heading">
+    <h2 id="cat-situation-heading">The Rhetorical Situation</h2>
+    <p class="category-note">The circumstances that call a piece of communication into being.</p>
+
+    <div class="accordion" data-accordion-group role="group" aria-label="Rhetorical situation questions">
+
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-situation-1" id="trigger-situation-1">
+            <span class="trigger-text">What is "the rhetorical situation"?</span>
+            <span class="trigger-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="panel-situation-1" aria-labelledby="trigger-situation-1" hidden>
+          <p>It's the set of circumstances that give rise to a piece of communication and shape how it's made: an <strong>exigence</strong> (a problem or urgency), an <strong>audience</strong> capable of acting on it, and <strong>constraints</strong> that limit what the rhetor can say and how. Rhetorical scholar Lloyd Bitzer described these as working together — no single element fully explains why a text exists or how it's built.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-situation-2" id="trigger-situation-2">
+            <span class="trigger-text">What is exigence?</span>
+            <span class="trigger-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="panel-situation-2" aria-labelledby="trigger-situation-2" hidden>
+          <p>Exigence is the urgent problem or need that makes a piece of writing or speech necessary in the first place. It answers the question "why does this text need to exist right now?" A campus op-ed about a cancelled event has exigence because a real decision is pending; an essay written with no live problem behind it has none, and tends to read as an exercise rather than an argument.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-situation-3" id="trigger-situation-3">
+            <span class="trigger-text">Who counts as "the audience" in rhetorical terms?</span>
+            <span class="trigger-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="panel-situation-3" aria-labelledby="trigger-situation-3" hidden>
+          <p>Not just the people physically reading or listening — the rhetorical audience is everyone who is both capable of being persuaded and positioned to help resolve the exigence. That's narrower than "everyone who might read this" and broader than "the one person I'm arguing with." A single text often has to work on more than one audience at once: the person you're directly responding to, and the undecided reader watching the exchange.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-situation-4" id="trigger-situation-4">
+            <span class="trigger-text">What's the difference between purpose and thesis?</span>
+            <span class="trigger-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="panel-situation-4" aria-labelledby="trigger-situation-4" hidden>
+          <p><strong>Purpose</strong> is what you want the text to accomplish out in the world — persuade a reader, request an action, change a policy. <strong>Thesis</strong> is the specific claim the text argues to get there. Two writers can share a thesis ("the event should proceed") but have different purposes — one wants to change a specific reader's mind, another wants to rally people who already agree. Purpose shapes which strategies actually make sense.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-situation-5" id="trigger-situation-5">
+            <span class="trigger-text">What are "constraints" in the rhetorical situation?</span>
+            <span class="trigger-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="panel-situation-5" aria-labelledby="trigger-situation-5" hidden>
+          <p>Constraints are the factors that shape and limit the choices available to a rhetor: genre conventions (an op-ed isn't a lab report), space or time limits, what the audience already believes, and even the rhetor's own credibility going in. Good writers don't ignore constraints — they work with them, choosing strategies that fit the situation they're actually in rather than an ideal one.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-situation-6" id="trigger-situation-6">
+            <span class="trigger-text">How does kairos relate to the rhetorical situation?</span>
+            <span class="trigger-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="panel-situation-6" aria-labelledby="trigger-situation-6" hidden>
+          <p><strong>Kairos</strong> is the opportune or fitting moment — the sense that a given argument lands differently depending on timing. The same piece about campus speaker policy will read as urgent the week of the event and as stale a month after. Kairos is part of what makes a rhetorical situation a situation: exigence, audience, and constraints all shift with timing, so reading the moment correctly is part of reading the situation correctly.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== CATEGORY: ARISTOTELIAN APPEALS ===================== -->
+  <section class="faq-category" aria-labelledby="cat-appeals-heading">
+    <h2 id="cat-appeals-heading">The Aristotelian Appeals</h2>
+    <p class="category-note">The three means of persuasion Aristotle identified in the <em>Rhetoric</em>.</p>
+
+    <div class="accordion" data-accordion-group role="group" aria-label="Aristotelian appeals questions">
+
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-appeals-1" id="trigger-appeals-1">
+            <span class="trigger-text">What is ethos?</span>
+            <span class="trigger-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="panel-appeals-1" aria-labelledby="trigger-appeals-1" hidden>
+          <p>Ethos is persuasion grounded in the character and credibility of the speaker — the audience's sense of the rhetor's expertise, trustworthiness, and goodwill toward them. It's built through things like relevant experience, fair treatment of opposing views, and consistency between what someone says and how they say it. A writer can have real expertise and still fail at ethos if the tone reads as dismissive or self-interested.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-appeals-2" id="trigger-appeals-2">
+            <span class="trigger-text">What is pathos?</span>
+            <span class="trigger-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="panel-appeals-2" aria-labelledby="trigger-appeals-2" hidden>
+          <p>Pathos is persuasion through emotion — helping an audience feel why an issue matters, not just understand that it does. That can mean concrete detail, narrative, or word choice that makes stakes vivid. Pathos isn't inherently manipulative; it becomes a problem when it's used to replace evidence rather than to make real evidence land.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-appeals-3" id="trigger-appeals-3">
+            <span class="trigger-text">What is logos?</span>
+            <span class="trigger-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="panel-appeals-3" aria-labelledby="trigger-appeals-3" hidden>
+          <p>Logos is persuasion through reasoning — evidence, data, logical structure, and clearly connected claims. It includes formal structures like the syllogism, but in everyday rhetoric more often shows up as the enthymeme: an argument that leaves one premise unstated because the audience is expected to supply it themselves. That's part of why logos alone can fail — if the audience doesn't share the unstated premise, the logic doesn't land the way the writer expects.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-appeals-4" id="trigger-appeals-4">
+            <span class="trigger-text">Is kairos one of the three appeals?</span>
+            <span class="trigger-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="panel-appeals-4" aria-labelledby="trigger-appeals-4" hidden>
+          <p>No. Ethos, pathos, and logos are the three <em>means of persuasion</em>. Kairos is a separate concept about <em>timing and fitness</em> — whether this is the right moment, in the right form, for this audience. Kairos doesn't persuade on its own, but it affects how well the other three appeals land: the same well-reasoned argument can succeed or fail depending on when and how it's delivered.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-appeals-5" id="trigger-appeals-5">
+            <span class="trigger-text">Do the three appeals work separately or together?</span>
+            <span class="trigger-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="panel-appeals-5" aria-labelledby="trigger-appeals-5" hidden>
+          <p>Together, almost always. Most effective persuasive writing blends the three rather than leaning on just one. An argument that's all logos can feel cold and fail to connect; one that's all pathos can feel manipulative or thin on substance; one that's all ethos without evidence or feeling can come across as an appeal to authority alone. Strong rhetors move between the appeals deliberately rather than committing to only one.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-appeals-6" id="trigger-appeals-6">
+            <span class="trigger-text">Can pathos be used dishonestly?</span>
+            <span class="trigger-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="panel-appeals-6" aria-labelledby="trigger-appeals-6" hidden>
+          <p>Yes — and so can ethos and logos. An appeal becomes manipulative when it substitutes for the case rather than supporting it: pathos that relies on fear or outrage with no evidence behind it, ethos built on a credential that isn't actually relevant to the claim, or logos that uses real-looking statistics stripped of context. The appeal itself isn't the problem; using it in place of a legitimate case is.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-appeals-7" id="trigger-appeals-7">
+            <span class="trigger-text">How do I identify which appeal a passage is using?</span>
+            <span class="trigger-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="panel-appeals-7" aria-labelledby="trigger-appeals-7" hidden>
+          <p>Ask what's actually doing the persuasive work in that specific passage. Is it the credibility of who's speaking (ethos)? The feeling it's designed to produce in the reader (pathos)? The evidence or reasoning laid out (logos)? Many passages do more than one at once — a personal anecdote can build ethos and pathos in the same sentence — so it's often more useful to ask "which appeal is doing the most work here" than to expect a single clean label.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  <p>Use Tab and Shift+Tab to move between questions, and Enter or Space to expand or collapse an answer. With a question focused, you can also use the Up and Down arrow keys to move between questions, and Home or End to jump to the first or last question.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  function qsa(sel, ctx){ return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+  var triggers = qsa(".accordion-trigger");
+
+  function togglePanel(trigger, forceState){
+    var expanded = trigger.getAttribute("aria-expanded") === "true";
+    var next = (typeof forceState === "boolean") ? forceState : !expanded;
+    trigger.setAttribute("aria-expanded", String(next));
+    var panel = document.getElementById(trigger.getAttribute("aria-controls"));
+    if (panel) panel.hidden = !next;
+  }
+
+  triggers.forEach(function(trigger){
+    trigger.addEventListener("click", function(){
+      togglePanel(trigger);
+    });
+  });
+
+  /* ---------- Keyboard handling for accordion headers ---------- */
+  /* Handles activation (Enter/Space) explicitly rather than relying on native
+     button default-action, plus roving navigation (Arrow/Home/End). Explicit
+     handling is more reliable across browsers and embedded/iframe contexts
+     than depending on the browser's implicit Enter-triggers-click behavior. */
+  document.addEventListener("keydown", function(e){
+    var current = document.activeElement;
+    if (!current || current.classList === undefined || !current.classList.contains("accordion-trigger")) return;
+
+    var index = triggers.indexOf(current);
+    if (index === -1) return;
+
+    // Activate the focused question on Enter or Space.
+    if (e.key === "Enter" || e.key === " " || e.key === "Spacebar" || e.key === "Space") {
+      e.preventDefault();
+      togglePanel(current);
+      return;
+    }
+
+    var targetIndex = null;
+    switch (e.key) {
+      case "ArrowDown":
+        targetIndex = (index + 1) % triggers.length;
+        break;
+      case "ArrowUp":
+        targetIndex = (index - 1 + triggers.length) % triggers.length;
+        break;
+      case "Home":
+        targetIndex = 0;
+        break;
+      case "End":
+        targetIndex = triggers.length - 1;
+        break;
+      default:
+        return;
+    }
+    e.preventDefault();
+    triggers[targetIndex].focus();
+  });
+
+  /* ---------- Expand all / collapse all ---------- */
+  document.getElementById("expand-all").addEventListener("click", function(){
+    triggers.forEach(function(t){ togglePanel(t, true); });
+  });
+  document.getElementById("collapse-all").addEventListener("click", function(){
+    triggers.forEach(function(t){ togglePanel(t, false); });
+  });
+})();
+</script>
+
+</body>
+</html>
